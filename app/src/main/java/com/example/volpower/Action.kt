@@ -2,9 +2,16 @@ package com.example.volpower
 
 import android.accessibilityservice.AccessibilityService
 
-enum class Action(val label: Int, val globalAction: Int?) {
-    VOLUME(R.string.a_volume, null),
+/**
+ * globalAction == null means the action is handled by [ActionRunner] itself
+ * (volume, screen on, screen toggle). Actions are saved by NAME, so the order
+ * here only affects the order inside the spinners.
+ */
+enum class Action(val label: Int, val globalAction: Int? = null) {
+    VOLUME(R.string.a_volume),
     LOCK_SCREEN(R.string.a_lock, AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN),
+    SCREEN_ON(R.string.a_screen_on),
+    SCREEN_TOGGLE(R.string.a_screen_toggle),
     POWER_DIALOG(R.string.a_power, AccessibilityService.GLOBAL_ACTION_POWER_DIALOG),
     SCREENSHOT(R.string.a_screenshot, AccessibilityService.GLOBAL_ACTION_TAKE_SCREENSHOT),
     HOME(R.string.a_home, AccessibilityService.GLOBAL_ACTION_HOME),

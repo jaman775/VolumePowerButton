@@ -1,28 +1,30 @@
 package com.example.volpower
 
 import android.accessibilityservice.AccessibilityService
-import android.media.AudioManager
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.view.KeyEvent
-import android.view.ViewConfiguration
 import android.view.accessibility.AccessibilityEvent
 
 class VolumeKeyService : AccessibilityService() {
 
-    private class KeyState {
-        var longFired = false
-        var repeated = false
-        var longRunnable: Runnable? = null
-        var pendingSingle: Runnable? = null
-    }
-
     private val handler = Handler(Looper.getMainLooper())
-    private val states = mapOf(
-        KeyEvent.KEYCODE_VOLUME_UP to KeyState(),
-        KeyEvent.KEYCODE_VOLUME_DOWN to KeyState()
-    )
-    private val doublePressWindowMs = 300L
+    private val runner = ActionRunner(this)
+    private val engine = GestureEngine(handler, { Prefs(this) }) { action, direction ->
+        runner.run(action, direction)
+    }
+    private val screenOffKeys = ScreenOffKeys(this, handler) { onScreenOffKey(it) }
+
+    private var screenReceiver: BroadcastReceiver? = null
+    private var heldKey: String? = null
+
+    // ---------- Screen on: normal path (accessibility key filter) ----------
 
     override fun onKeyEvent(event: KeyEvent): Boolean {
         val key = when (event.keyCode) {
@@ -33,76 +35,94 @@ class VolumeKeyService : AccessibilityService() {
         val prefs = Prefs(this)
         if (!prefs.enabled) return false
 
-        val short = prefs.get(key, Gesture.SHORT)
-        val long = prefs.get(key, Gesture.LONG)
-        val double = prefs.get(key, Gesture.DOUBLE)
-        // Nothing configured -> let the system handle the key normally.
-        if (short == Action.VOLUME && long == Action.VOLUME && double == Action.VOLUME) return false
-
-        val state = states.getValue(event.keyCode)
-        val direction = if (key == "up") AudioManager.ADJUST_RAISE else AudioManager.ADJUST_LOWER
+        // Nothing configured for this key -> let the system handle it normally.
+        val allDefault = Gesture.values().all { prefs.get(key, it) == Action.VOLUME }
+        if (allDefault) return false
 
         when (event.action) {
-            KeyEvent.ACTION_DOWN -> {
-                if (event.repeatCount == 0) {
-                    state.longFired = false
-                    state.repeated = false
-                    if (long != Action.VOLUME) {
-                        val r = Runnable {
-                            state.longFired = true
-                            perform(long, direction)
-                        }
-                        state.longRunnable = r
-                        handler.postDelayed(r, ViewConfiguration.getLongPressTimeout().toLong())
-                    }
-                } else if (long == Action.VOLUME) {
-                    // Holding the key keeps changing the volume.
-                    state.repeated = true
-                    perform(Action.VOLUME, direction)
-                }
-                return true
-            }
-
-            KeyEvent.ACTION_UP -> {
-                state.longRunnable?.let { handler.removeCallbacks(it) }
-                state.longRunnable = null
-                if (state.longFired || state.repeated) return true
-
-                if (double == Action.VOLUME) {
-                    perform(short, direction)
-                } else {
-                    val pending = state.pendingSingle
-                    if (pending != null) {
-                        handler.removeCallbacks(pending)
-                        state.pendingSingle = null
-                        perform(double, direction)
-                    } else {
-                        val r = Runnable {
-                            state.pendingSingle = null
-                            perform(short, direction)
-                        }
-                        state.pendingSingle = r
-                        handler.postDelayed(r, doublePressWindowMs)
-                    }
-                }
-                return true
-            }
+            KeyEvent.ACTION_DOWN -> engine.onDown(key, event.repeatCount > 0)
+            KeyEvent.ACTION_UP -> engine.onUp(key)
         }
         return true
     }
 
-    private fun perform(action: Action, direction: Int) {
-        val global = action.globalAction
-        if (global == null) {
-            val audio = getSystemService(AUDIO_SERVICE) as AudioManager
-            audio.adjustSuggestedStreamVolume(
-                direction,
-                AudioManager.USE_DEFAULT_STREAM_TYPE,
-                AudioManager.FLAG_SHOW_UI
-            )
-        } else {
-            performGlobalAction(global)
+    // ---------- Screen off: media-session path ----------
+
+    override fun onServiceConnected() {
+        super.onServiceConnected()
+        unregisterScreenReceiver()
+
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                when (intent.action) {
+                    Intent.ACTION_SCREEN_OFF -> startScreenOffKeysIfWanted()
+                    Intent.ACTION_SCREEN_ON -> stopScreenOffKeys()
+                }
+            }
         }
+        val filter = IntentFilter().apply {
+            addAction(Intent.ACTION_SCREEN_OFF)
+            addAction(Intent.ACTION_SCREEN_ON)
+        }
+        if (Build.VERSION.SDK_INT >= 33) {
+            registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            registerReceiver(receiver, filter)
+        }
+        screenReceiver = receiver
+
+        val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+        if (!pm.isInteractive) startScreenOffKeysIfWanted()
+    }
+
+    private fun startScreenOffKeysIfWanted() {
+        val prefs = Prefs(this)
+        if (prefs.enabled && prefs.screenOffEnabled && prefs.hasCustomActions()) {
+            screenOffKeys.start()
+        }
+    }
+
+    private fun stopScreenOffKeys() {
+        screenOffKeys.stop()
+        heldKey?.let { engine.cancel(it) }
+        heldKey = null
+    }
+
+    /** direction: >0 Volume Up down, <0 Volume Down down, 0 key released. */
+    private fun onScreenOffKey(direction: Int) {
+        if (direction != 0) {
+            val key = if (direction > 0) "up" else "down"
+            val previous = heldKey
+            if (previous == key) {
+                engine.onDown(key, true)
+            } else {
+                previous?.let { engine.cancel(it) }
+                heldKey = key
+                engine.onDown(key, false)
+            }
+        } else {
+            heldKey?.let { engine.onUp(it) }
+            heldKey = null
+        }
+    }
+
+    private fun unregisterScreenReceiver() {
+        screenReceiver?.let {
+            try { unregisterReceiver(it) } catch (e: Exception) { /* already gone */ }
+        }
+        screenReceiver = null
+    }
+
+    override fun onUnbind(intent: Intent?): Boolean {
+        unregisterScreenReceiver()
+        stopScreenOffKeys()
+        return super.onUnbind(intent)
+    }
+
+    override fun onDestroy() {
+        unregisterScreenReceiver()
+        stopScreenOffKeys()
+        super.onDestroy()
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {}

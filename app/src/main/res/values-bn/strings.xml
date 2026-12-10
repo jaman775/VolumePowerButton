@@ -13,6 +13,9 @@
     <string name="gesture_double">ডবল প্রেস</string>
     <string name="a_volume">ডিফল্ট (ভলিউম পরিবর্তন)</string>
     <string name="a_lock">স্ক্রিন লক / অফ</string>
+    <string name="a_screen_on">স্ক্রিন অন (জাগানো)</string>
+    <string name="a_screen_toggle">স্ক্রিন অন / অফ (টগল)</string>
+    <string name="screen_off_switch">স্ক্রিন বন্ধ থাকলেও কাজ করবে</string>
     <string name="a_power">পাওয়ার মেনু</string>
     <string name="a_screenshot">স্ক্রিনশট</string>
     <string name="a_home">হোম</string>
@@ -20,5 +23,5 @@
     <string name="a_recents">সাম্প্রতিক অ্যাপ</string>
     <string name="a_notifications">নোটিফিকেশন</string>
     <string name="a_quick">কুইক সেটিংস</string>
-    <string name="hint">টিপ: অন্তত একটি জেশ্চারে \"ডিফল্ট\" রাখুন, নইলে ভলিউম বাড়ানো-কমানো যাবে না। ফোন সম্পূর্ণ বন্ধ থাকলে এটি দিয়ে অন করা যায় না।</string>
+    <string name="hint">টিপ: অন্তত একটি জেশ্চারে \"ডিফল্ট\" রাখুন, নইলে ভলিউম বাড়ানো-কমানো যাবে না। এটি স্ক্রিন জাগাতে পারে, কিন্তু ফোন সম্পূর্ণ পাওয়ার-অফ থাকলে অন করতে পারে না।</string>
 </resources>

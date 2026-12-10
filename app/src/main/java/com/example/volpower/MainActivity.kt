@@ -34,6 +34,11 @@ class MainActivity : Activity() {
             setOnCheckedChangeListener { _, checked -> prefs.enabled = checked }
         }
 
+        findViewById<Switch>(R.id.screenOffSwitch).apply {
+            isChecked = prefs.screenOffEnabled
+            setOnCheckedChangeListener { _, checked -> prefs.screenOffEnabled = checked }
+        }
+
         val container = findViewById<LinearLayout>(R.id.container)
         addSection(container, "up", R.string.vol_up)
         addSection(container, "down", R.string.vol_down)

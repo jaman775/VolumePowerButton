@@ -13,6 +13,9 @@
     <string name="gesture_double">Double press</string>
     <string name="a_volume">Default (change volume)</string>
     <string name="a_lock">Lock screen / screen off</string>
+    <string name="a_screen_on">Screen ON (wake up)</string>
+    <string name="a_screen_toggle">Screen ON / OFF (toggle)</string>
+    <string name="screen_off_switch">Also work while the screen is off</string>
     <string name="a_power">Power menu</string>
     <string name="a_screenshot">Screenshot</string>
     <string name="a_home">Home</string>
@@ -20,5 +23,5 @@
     <string name="a_recents">Recent apps</string>
     <string name="a_notifications">Notifications</string>
     <string name="a_quick">Quick settings</string>
-    <string name="hint">Tip: keep at least one gesture on \"Default\" so you can still change the volume. This cannot turn the phone on when it is fully powered off.</string>
+    <string name="hint">Tip: keep at least one gesture on \"Default\" so you can still change the volume. This can wake the screen, but it cannot turn the phone on when it is fully powered off.</string>
 </resources>

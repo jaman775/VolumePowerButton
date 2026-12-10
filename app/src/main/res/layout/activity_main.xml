@@ -30,6 +30,13 @@
             android:layout_marginTop="8dp"
             android:text="@string/enable_switch" />
 
+        <Switch
+            android:id="@+id/screenOffSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/screen_off_switch" />
+
         <LinearLayout
             android:id="@+id/container"
             android:layout_width="match_parent"
