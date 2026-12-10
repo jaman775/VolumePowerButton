@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ভলিউম পাওয়ার বাটন</string>
+    <string name="service_desc">এই অ্যাক্সেসিবিলিটি সার্ভিস শুধু ভলিউম বাটন চাপা শনাক্ত করে লক স্ক্রিন বা পাওয়ার মেনুর মতো কাজ চালায়। স্ক্রিনের কনটেন্ট বা ব্যক্তিগত তথ্য পড়া বা সংগ্রহ করা হয় না।</string>
+    <string name="status_on">সার্ভিস চালু আছে</string>
+    <string name="status_off">সার্ভিস বন্ধ - চালু করতে নিচের বাটনে ট্যাপ করুন</string>
+    <string name="open_settings">অ্যাক্সেসিবিলিটি সেটিংস খুলুন</string>
+    <string name="enable_switch">কী ম্যাপিং চালু করুন</string>
+    <string name="vol_up">ভলিউম আপ</string>
+    <string name="vol_down">ভলিউম ডাউন</string>
+    <string name="gesture_short">একবার চাপ</string>
+    <string name="gesture_long">লং প্রেস</string>
+    <string name="gesture_double">ডবল প্রেস</string>
+    <string name="a_volume">ডিফল্ট (ভলিউম পরিবর্তন)</string>
+    <string name="a_lock">স্ক্রিন লক / অফ</string>
+    <string name="a_power">পাওয়ার মেনু</string>
+    <string name="a_screenshot">স্ক্রিনশট</string>
+    <string name="a_home">হোম</string>
+    <string name="a_back">ব্যাক</string>
+    <string name="a_recents">সাম্প্রতিক অ্যাপ</string>
+    <string name="a_notifications">নোটিফিকেশন</string>
+    <string name="a_quick">কুইক সেটিংস</string>
+    <string name="hint">টিপ: অন্তত একটি জেশ্চারে \"ডিফল্ট\" রাখুন, নইলে ভলিউম বাড়ানো-কমানো যাবে না। ফোন সম্পূর্ণ বন্ধ থাকলে এটি দিয়ে অন করা যায় না।</string>
+</resources>
