@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Battery note: no accessibilityEventTypes are requested, so the system never
+  wakes this service for window/content changes. It only receives hardware key events.
+  canRetrieveWindowContent is not requested either, so screen content is never readable.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRequestFilterKeyEvents"
+    android:canRequestFilterKeyEvents="true"
+    android:description="@string/service_desc" />

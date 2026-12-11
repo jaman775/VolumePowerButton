@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Volume Power Button</string>
+    <string name="app_tagline">Turn your volume keys into shortcuts</string>
+    <string name="service_desc">Uses the accessibility service only to detect volume key presses and trigger actions like lock screen or power menu. No screen content or personal data is read or collected.</string>
+
+    <string name="status_on_title">Service is active</string>
+    <string name="status_on_desc">Your volume keys are ready to use.</string>
+    <string name="status_off_title">Service is off</string>
+    <string name="status_off_desc">Turn on Volume Power Button in Accessibility settings to start.</string>
+    <string name="open_settings">Open Accessibility settings</string>
+
+    <string name="enable_switch">Enable key mapping</string>
+    <string name="enable_switch_sub">Turn all shortcuts on or off</string>
+    <string name="screen_off_switch">Work when screen is off</string>
+    <string name="screen_off_switch_sub">Lets a volume key wake the screen</string>
+
+    <string name="vol_up">Volume Up</string>
+    <string name="vol_down">Volume Down</string>
+    <string name="gesture_short">Single press</string>
+    <string name="gesture_long">Long press</string>
+    <string name="gesture_double">Double press</string>
+
+    <string name="a_volume">Default (change volume)</string>
+    <string name="a_lock">Lock screen / screen off</string>
+    <string name="a_screen_on">Screen ON (wake up)</string>
+    <string name="a_screen_toggle">Screen ON / OFF (toggle)</string>
+    <string name="a_power">Power menu</string>
+    <string name="a_screenshot">Screenshot</string>
+    <string name="a_home">Home</string>
+    <string name="a_back">Back</string>
+    <string name="a_recents">Recent apps</string>
+    <string name="a_notifications">Notifications</string>
+    <string name="a_quick">Quick settings</string>
+
+    <string name="battery_title">Battery &amp; performance</string>
+    <string name="battery_sub">No background polling and no notification. Tap to review battery settings.</string>
+    <string name="hint">Tip: keep at least one gesture on \"Default\" so you can still change the volume. This can wake the screen, but it cannot turn the phone on when it is fully powered off.</string>
+</resources>
